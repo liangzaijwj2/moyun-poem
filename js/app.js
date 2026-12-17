@@ -58,7 +58,12 @@
       d.textContent = '详情 ›';
       foot.append(t, d);
 
-      b.append(n, z, foot);
+      const pic = document.createElement('span');
+      pic.className = 'poet-portrait';
+      pic.setAttribute('aria-hidden', 'true');
+      pic.innerHTML = window.PoetPortraits.render(p.id);
+
+      b.append(pic, n, z, foot);
       box.appendChild(b);
     });
   }
@@ -143,6 +148,9 @@
     if (!p) return;
     state.poetDetailId = id;
 
+    get('poetPortrait').innerHTML = window.PoetPortraits.render(id);
+    get('portraitCaption').textContent = '「' + (p.caption || p.desc) + '」';
+    fillChips('poetTraits', p.traits || [], 'trait-chip');
     get('poetSeal').textContent = p.seal;
     get('poetName').textContent = Array.from(p.name).join(' ');
     get('poetDynasty').textContent = p.dynasty || '—';

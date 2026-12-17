@@ -204,6 +204,7 @@
         <li><b>自在</b>：不依某家，只命一题、选一种意境与体裁；亦可题四字（或八字）作<b>藏头</b>，令每句冠首。</li>
         <li><b>体裁</b>：五绝、七绝为四句，五律、七律为八句；偶句押同一韵部，奇句不押。</li>
         <li><b>诗人小传</b>：拟古一栏每家卡片右下角有「详情」，点开展卷，可见其朝代、生平、诗风、代表作与惯用意象；卷末更可径依此家挥毫。</li>
+        <li><b>绣像与风骨画像</b>：每家各有一幅水墨线描小像，巾冠、须眉、持物、配景随其人而异；小传卷中展大幅绣像，并系画像题辞与四字性情标签。</li>
         <li><b>诗囊</b>：成篇后点「收藏」即入囊，顶栏「诗囊」可启视所藏，展笺重读、录副或删去；收藏存于本机，刷新不失。</li>
         <li><b>赏析</b>：每篇附「诗意大意」白话串讲，并逐句析其取象、炼字、手法与韵脚，起承转合各有交代；点「录副」时，小注、大意与赏析一并抄去。</li>
         <li><b>开发日志</b>：右侧可随时「添记一笔」，自动钤上当前时日，存于本机浏览器，刷新不失。</li>
@@ -218,6 +219,7 @@
     <div class="modal-card poet-modal">
       <button type="button" class="modal-close" id="poetClose" aria-label="关闭">×</button>
       <div class="poet-hero">
+        <div class="poet-hero-portrait" id="poetPortrait" aria-hidden="true"></div>
         <div class="seal poet-hero-seal" id="poetSeal" aria-hidden="true">青莲</div>
         <div class="poet-hero-main">
           <div class="poet-hero-top">
@@ -228,6 +230,11 @@
           <p class="poet-zi-line" id="poetZi">太白 · 青莲居士</p>
           <p class="poet-life" id="poetLife">701—762</p>
         </div>
+      </div>
+      <div class="portrait-band">
+        <div class="portrait-band-head"><span class="sec-mark">像</span> 风 骨 画 像</div>
+        <p class="portrait-caption" id="portraitCaption"></p>
+        <div class="poet-traits" id="poetTraits"></div>
       </div>
       <blockquote class="poet-quote" id="poetQuote"></blockquote>
       <div class="poet-sections">
@@ -273,6 +280,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/portraits.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/app.js"></script>
 </body>
