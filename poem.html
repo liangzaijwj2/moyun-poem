@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨韵 · AI 诗社 ｜ 人工智能写诗</title>
+  <meta name="description" content="墨韵 AI 诗社：拟古名家风骨，或自由命题，以算法研墨成诗。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 水墨底景 -->
+  <svg class="bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6b6255" stop-opacity=".26" />
+        <stop offset="100%" stop-color="#6b6255" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4a4a44" stop-opacity=".2" />
+        <stop offset="100%" stop-color="#4a4a44" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <circle cx="1180" cy="165" r="66" fill="#d9cba8" opacity=".5" />
+    <circle cx="1180" cy="165" r="66" fill="none" stroke="#b9a986" stroke-width="1" opacity=".55" />
+    <path d="M0 640 L120 560 L210 600 L330 470 L430 555 L520 500 L620 590 L720 540 L840 610 L960 520 L1080 585 L1200 500 L1320 570 L1440 520 L1440 900 L0 900 Z" fill="url(#hillA)" />
+    <path d="M0 720 L150 660 L280 700 L400 620 L540 690 L680 640 L820 710 L980 650 L1120 700 L1280 640 L1440 690 L1440 900 L0 900 Z" fill="url(#hillB)" />
+    <g stroke="#4b463e" stroke-width="2" fill="none" opacity=".36" stroke-linecap="round">
+      <path d="M1010 250 q12 -10 24 0 q12 -10 24 0" />
+      <path d="M1070 292 q9 -8 18 0 q9 -8 18 0" />
+      <path d="M958 302 q7 -6 14 0 q7 -6 14 0" />
+    </g>
+    <g stroke="#5c6b52" fill="none" opacity=".3" stroke-linecap="round">
+      <path d="M92 900 L122 640" stroke-width="6" />
+      <path d="M108 780 q-45 -25 -70 -60 M112 740 q45 -30 78 -38 M116 690 q-40 -20 -62 -48 M118 660 q40 -22 70 -26" stroke-width="2.5" />
+      <path d="M50 720 q-18 -12 -24 -28 M50 720 q4 -20 18 -30 M190 702 q16 -14 22 -30 M190 702 q-6 -20 -20 -28" stroke-width="2.5" />
+    </g>
+  </svg>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="seal seal-brand" aria-hidden="true"><span>墨</span><span>韵</span></div>
+      <div class="brand-text">
+        <h1>墨韵 <i>·</i> AI 诗社</h1>
+        <p>以算法研墨，借古人风骨成诗</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-verse">诗有古今 · 机杼一新</span>
+      <button type="button" id="favOpenBtn" class="ghost-btn">诗 囊 <span id="favCount" class="fav-count">0</span></button>
+      <button type="button" id="helpBtn" class="ghost-btn">凡 例</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main-col">
+      <section class="intro">
+        <p class="intro-line">「 诗者，志之所之也。 」</p>
+        <p class="intro-sub">择一家风骨，或命一题，研墨展笺，即得一篇。</p>
+      </section>
+
+      <section class="workbench">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="imitate" role="tab">拟古 · 名家风骨</button>
+          <button type="button" class="tab" data-tab="free" role="tab">自在 · 即兴成篇</button>
+          <span class="tab-hint" id="tabHint">依所选古人之笔意推演</span>
+        </div>
+
+        <!-- 拟古 · 名家风骨 -->
+        <div class="panel active" id="panel-imitate">
+          <div class="field">
+            <div class="field-label"><span class="num">壹</span> 择一家风骨</div>
+            <div class="poet-grid" id="poetGrid"></div>
+          </div>
+          <div class="field-row">
+            <div class="field grow">
+              <div class="field-label"><span class="num">贰</span> 命题 · 意象</div>
+              <div class="input-wrap">
+                <input type="text" id="topicImitate" maxlength="12" placeholder="如：秋夜、望月、思乡、边塞…" autocomplete="off" />
+                <button type="button" class="text-btn inspire-btn" data-target="topicImitate">✦ 拈一灵感</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><span class="num">叁</span> 定体裁</div>
+              <div class="chip-group" id="formImitate"></div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="primary-btn" id="genImitate"><span>挥 毫 成 诗</span></button>
+            <span class="action-note" id="imitateNote">太白体 · 七言绝句</span>
+          </div>
+        </div>
+
+        <!-- 自在 · 即兴成篇 -->
+        <div class="panel" id="panel-free">
+          <div class="field-row">
+            <div class="field grow">
+              <div class="field-label"><span class="num">壹</span> 命题 · 意象</div>
+              <div class="input-wrap">
+                <input type="text" id="topicFree" maxlength="12" placeholder="心中所想，皆可入诗" autocomplete="off" />
+                <button type="button" class="text-btn inspire-btn" data-target="topicFree">✦ 拈一灵感</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label"><span class="num">贰</span> 定体裁</div>
+              <div class="chip-group" id="formFree"></div>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label"><span class="num">叁</span> 取一种意境</div>
+            <div class="chip-group mood-group" id="moodGroup"></div>
+          </div>
+          <div class="field acrostic-field">
+            <div class="field-label"><span class="num">肆</span> 藏头 <small>（可不填）</small></div>
+            <div class="input-wrap">
+              <input type="text" id="acrosticInput" maxlength="8" placeholder="题四字（绝句）或八字（律诗），每句冠首" autocomplete="off" />
+              <button type="button" class="text-btn" id="clearAcrostic">清除</button>
+            </div>
+            <p class="field-tip" id="acrosticTip">绝句宜四字，律诗宜八字；不足则补，多则截。</p>
+          </div>
+          <div class="action-row">
+            <button type="button" class="primary-btn" id="genFree"><span>即 兴 成 篇</span></button>
+            <span class="action-note" id="freeNote">清旷 · 七言绝句</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="scroll-wrap">
+        <div class="scroll-rod top"></div>
+        <div class="poem-scroll">
+          <div class="scroll-corner tl"></div><div class="scroll-corner tr"></div>
+          <div class="poem-empty" id="poemEmpty">
+            <div class="empty-seal">待<br />墨</div>
+            <p>笺上尚无一字</p>
+            <p class="empty-sub">设好题目，点「挥毫」，静候墨痕浮出</p>
+          </div>
+          <div class="poem-body hidden" id="poemBody"></div>
+          <div class="scroll-corner bl"></div><div class="scroll-corner br"></div>
+        </div>
+        <div class="scroll-rod bottom"></div>
+        <div class="poem-toolbar">
+          <div class="poem-meta" id="poemMeta">尚未成篇</div>
+          <div class="tool-btns">
+            <button type="button" class="tool-btn" id="regenBtn" disabled>↻ 再赋一首</button>
+            <button type="button" class="tool-btn" id="copyBtn" disabled>⧉ 录副</button>
+            <button type="button" class="tool-btn fav-btn" id="favBtn" disabled>♡ 收 藏</button>
+          </div>
+        </div>
+        <div class="analysis hidden" id="analysis">
+          <div class="analysis-head"><span class="mini-seal">赏</span> 笺 外 小 注</div>
+          <p id="analysisText"></p>
+
+          <div class="app-section hidden" id="summarySection">
+            <h4 class="app-title"><span class="mini-seal alt">意</span> 诗 意 大 意</h4>
+            <p id="summaryText"></p>
+          </div>
+
+          <div class="app-section hidden" id="apprSection">
+            <h4 class="app-title"><span class="mini-seal alt">句</span> 逐 句 赏 析</h4>
+            <div id="appreciationList"></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="disclaimer">※ 本站诗句由内置诗格引擎依格律、意象与各家笔意即时推演，不假外网，故每次落墨皆不同。</p>
+    </main>
+
+    <aside class="log-col">
+      <div class="log-head">
+        <div class="log-head-main">
+          <span class="log-kicker">DEV CHRONICLE</span>
+          <h2>更 新 志</h2>
+          <span class="log-sub">开发日志</span>
+        </div>
+        <span class="mini-seal log-seal">志</span>
+      </div>
+      <p class="log-desc">凡有修缮，辄记于此；岁月既久，可见来路。</p>
+      <div class="log-list" id="logList"></div>
+      <form class="log-form" id="logForm">
+        <div class="log-form-title">✎ 添 记 一 笔</div>
+        <input type="text" id="logVersion" maxlength="12" placeholder="版本（选填）如 v1.4" autocomplete="off" />
+        <textarea id="logContent" rows="3" maxlength="200" placeholder="记下这次更新了什么……" required></textarea>
+        <button type="submit" class="log-submit">记 入 志 中</button>
+      </form>
+      <div class="log-foot">共 <span id="logCount">0</span> 则 · 存于此机</div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <span>墨韵 · AI 诗社</span>
+    <span class="foot-dot">◆</span>
+    <span>诗无达诂，姑妄言之</span>
+    <span class="foot-dot">◆</span>
+    <span id="footYear"></span>
+  </footer>
+
+  <div class="modal hidden" id="helpModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="helpClose" aria-label="关闭">×</button>
+      <div class="modal-seal">例</div>
+      <h3>凡 例</h3>
+      <ol>
+        <li><b>拟古</b>：先择一家诗人，再命题、定体裁。诗格引擎取该家惯用意象、口吻与句法，依格律推演成篇。</li>
+        <li><b>自在</b>：不依某家，只命一题、选一种意境与体裁；亦可题四字（或八字）作<b>藏头</b>，令每句冠首。</li>
+        <li><b>体裁</b>：五绝、七绝为四句，五律、七律为八句；偶句押同一韵部，奇句不押。</li>
+        <li><b>诗人小传</b>：拟古一栏每家卡片右下角有「详情」，点开展卷，可见其朝代、生平、诗风、代表作与惯用意象；卷末更可径依此家挥毫。</li>
+        <li><b>绣像与风骨画像</b>：每家各有一幅水墨线描小像，巾冠、须眉、持物、配景随其人而异；小传卷中展大幅绣像，并系画像题辞与四字性情标签。</li>
+        <li><b>诗囊</b>：成篇后点「收藏」即入囊，顶栏「诗囊」可启视所藏，展笺重读、录副或删去；收藏存于本机，刷新不失。</li>
+        <li><b>赏析</b>：每篇附「诗意大意」白话串讲，并逐句析其取象、炼字、手法与韵脚，起承转合各有交代；点「录副」时，小注、大意与赏析一并抄去。</li>
+        <li><b>开发日志</b>：右侧可随时「添记一笔」，自动钤上当前时日，存于本机浏览器，刷新不失。</li>
+        <li><b>说明</b>：诗句为本地算法即时生成，模拟古人笔意，非古人原作，亦非联网大模型；聊供清赏，不当作考据。</li>
+      </ol>
+      <p class="modal-foot">「 文章本天成，妙手偶得之。 」</p>
+    </div>
+  </div>
+
+  <!-- 诗人小传 -->
+  <div class="modal hidden" id="poetModal">
+    <div class="modal-card poet-modal">
+      <button type="button" class="modal-close" id="poetClose" aria-label="关闭">×</button>
+      <div class="poet-hero">
+        <div class="poet-hero-portrait" id="poetPortrait" aria-hidden="true"></div>
+        <div class="seal poet-hero-seal" id="poetSeal" aria-hidden="true">青莲</div>
+        <div class="poet-hero-main">
+          <div class="poet-hero-top">
+            <h3 id="poetName">李 白</h3>
+            <span class="poet-dynasty" id="poetDynasty">唐</span>
+            <span class="poet-tagline" id="poetTag">飘逸豪纵</span>
+          </div>
+          <p class="poet-zi-line" id="poetZi">太白 · 青莲居士</p>
+          <p class="poet-life" id="poetLife">701—762</p>
+        </div>
+      </div>
+      <div class="portrait-band">
+        <div class="portrait-band-head"><span class="sec-mark">像</span> 风 骨 画 像</div>
+        <p class="portrait-caption" id="portraitCaption"></p>
+        <div class="poet-traits" id="poetTraits"></div>
+      </div>
+      <blockquote class="poet-quote" id="poetQuote"></blockquote>
+      <div class="poet-sections">
+        <section class="poet-sec">
+          <h4><span class="sec-mark">壹</span> 平 生</h4>
+          <p id="poetBio"></p>
+        </section>
+        <section class="poet-sec">
+          <h4><span class="sec-mark">贰</span> 诗 风</h4>
+          <p id="poetStyle"></p>
+        </section>
+        <section class="poet-sec">
+          <h4><span class="sec-mark">叁</span> 代 表 作</h4>
+          <div class="poet-works" id="poetWorks"></div>
+        </section>
+        <section class="poet-sec">
+          <h4><span class="sec-mark">肆</span> 惯 用 意 象</h4>
+          <div class="poet-images" id="poetImages"></div>
+        </section>
+      </div>
+      <div class="poet-modal-foot">
+        <span>小传聊备梗概，姑作知人论世之助</span>
+        <button type="button" class="primary-btn poet-use-btn" id="poetUseBtn"><span>依 此 家 挥 毫</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 诗囊 · 收藏夹 -->
+  <div class="modal hidden" id="favModal">
+    <div class="modal-card fav-modal">
+      <button type="button" class="modal-close" id="favClose" aria-label="关闭">×</button>
+      <div class="fav-head">
+        <div class="modal-seal">囊</div>
+        <div class="fav-head-text">
+          <h3>诗 囊</h3>
+          <p>所藏之作，展笺可重读；存于此机</p>
+        </div>
+        <span class="fav-head-count" id="favHeadCount">0 首</span>
+      </div>
+      <div class="fav-list" id="favList"></div>
+      <p class="modal-foot">「 拾得一句，便抵十年尘梦。 」</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/portraits.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
